@@ -1,0 +1,38 @@
+<%- include('layout/header') %>
+
+<div class="container my-5">
+  <h2 class="text-center">Booking History for <%= email %></h2>
+
+  <% if (message) { %>
+    <p class="text-center text-danger"><%= message %></p>
+  <% } else { %>
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>User Name</th>
+          <th>Car Name</th>
+          <th>Car Model</th>
+          <th>Price Per Hour</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Total Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach(booking => { %>
+        <tr>
+          <td><%= booking.userName %></td>
+          <td><%= booking.carName %></td>
+          <td><%= booking.carModel %></td>
+          <td>Rs<%= booking.pricePerHour %></td>
+          <td><%= new Date(booking.startDateTime).toLocaleString() %></td>
+          <td><%= new Date(booking.endDateTime).toLocaleString() %></td>
+          <td>Rs<%= booking.totalPrice %></td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('layout/footer') %>

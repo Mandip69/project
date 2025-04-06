@@ -1,0 +1,129 @@
+<%- include('layout/header') %>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+<body class="bg-light">
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">Rentals List</h2>
+
+    <!-- Sorting Dropdown -->
+    <div class="d-flex justify-content-end mb-3">
+      <label for="sortOrder" class="me-2">Sort by Pick-Up Date:</label>
+      <select id="sortOrder" class="form-select w-auto">
+        <option value="desc" selected>Latest to Earliest</option>
+        <option value="asc">Earliest to Latest</option>
+      </select>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered text-center">
+        <thead class="table-dark">
+          <tr>
+            <th>Service</th>
+            <th>Pick Up Location</th>
+            <th>Drop Off Location</th>
+            <th>Pick Up Date</th>
+            <th>Drop Date</th>
+            <th>Created At</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="rentalsTable">
+          <% if (rentals.length > 0) { %>
+            <% rentals.forEach(rental => { %>
+              <tr data-pickup-date="<%= new Date(rental.pickUpDate).getTime() %>">
+                <td><%= rental.service %></td>
+                <td><%= rental.pickUpLocation %></td>
+                <td><%= rental.dropOffLocation %></td>
+                <td class="pickup-date"><%= rental.pickUpDate.toDateString() %></td>
+                <td><%= rental.dropDate.toDateString() %></td>
+                <td><%= rental.createdAt.toDateString() %></td>
+                <td class="status-cell"><%= rental.status %></td>
+                <td>
+                  <% if (rental.status === "pending") { %>
+                    <button class="btn btn-success accept-btn" data-id="<%= rental._id %>" data-email="<%= rental.userEmail %>">Accept</button>
+                    <button class="btn btn-danger reject-btn" data-id="<%= rental._id %>" data-email="<%= rental.userEmail %>">Reject</button>
+                  <% } else { %>
+                    <span class="text-muted">Action Taken</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }); %>
+          <% } else { %>
+            <tr>
+              <td colspan="8" class="text-muted">No rentals found</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function sortTable(order) {
+      const tbody = document.getElementById("rentalsTable");
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+
+      rows.sort((a, b) => {
+        const dateA = parseInt(a.getAttribute("data-pickup-date"));
+        const dateB = parseInt(b.getAttribute("data-pickup-date"));
+        return order === "asc" ? dateA - dateB : dateB - dateA;
+      });
+
+      tbody.innerHTML = "";
+      rows.forEach(row => tbody.appendChild(row));
+    }
+
+    document.getElementById("sortOrder").addEventListener("change", function() {
+      sortTable(this.value);
+    });
+
+    // Initial sorting (latest to earliest pick-up date)
+    sortTable("desc");
+
+    document.querySelectorAll(".accept-btn").forEach(button => {
+      button.addEventListener("click", async function() {
+        const rentalId = this.getAttribute("data-id");
+        const userEmail = this.getAttribute("data-email");
+        const row = this.closest("tr");
+
+        const response = await fetch("/rental/action", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rentalId, action: "accepted", userEmail })
+        });
+
+        if (response.ok) {
+          row.querySelector(".status-cell").innerText = "accepted";
+          row.querySelector(".accept-btn").remove();
+          row.querySelector(".reject-btn").remove();
+        } else {
+          alert("Failed to update status");
+        }
+      });
+    });
+
+    document.querySelectorAll(".reject-btn").forEach(button => {
+      button.addEventListener("click", async function() {
+        const rentalId = this.getAttribute("data-id");
+        const userEmail = this.getAttribute("data-email");
+        const row = this.closest("tr");
+
+        const response = await fetch("/rental/action", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rentalId, action: "rejected", userEmail })
+        });
+
+        if (response.ok) {
+          row.querySelector(".status-cell").innerText = "rejected";
+          row.querySelector(".accept-btn").remove();
+          row.querySelector(".reject-btn").remove();
+        } else {
+          alert("Failed to update status");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

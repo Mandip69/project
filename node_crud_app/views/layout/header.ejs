@@ -1,0 +1,45 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" integrity="sha512-jnSuA4Ss2PkkikSOLtYs8BlYIeeIK1h99ty4YfvRPAlzr377vr3CXDb7sb7eEEBYjDtcYj+AjBH3FLv5uSJuXg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand">Sajilo Rental - Admin Panel</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/index">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/add">Customers</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/details">Add Vehicle</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/bookings">Bookings</a> <!-- Updated -->
+        </li>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/rentals">Rented</a> <!-- Updated -->
+      </li>
+      </ul>
+
+      <!-- Search Form in the center -->
+      <div class="d-flex justify-content-center flex-grow-1">
+        <form class="d-flex" action="/search" method="GET">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="query" required>
+          <button class="btn btn-outline-light" type="submit">Search</button>
+        </form>
+      </div>
+
+      <!-- Logout Button on the right -->
+      <div class="ms-auto">
+        <form class="d-flex" action="/logout" method="GET">
+          <button class="btn btn-outline-light" type="submit">Logout</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</nav>

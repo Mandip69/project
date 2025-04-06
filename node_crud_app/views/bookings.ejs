@@ -1,0 +1,66 @@
+<%- include('layout/header') %>
+<body>
+    <div class="container mt-5">
+        <h1>Booking List</h1>
+
+        <!-- Dropdown for sorting -->
+        <label for="sortOrder">Sort by Date:</label>
+        <select id="sortOrder" class="form-select w-25 mb-3">
+            <option value="desc">Latest to Earliest</option>
+            <option value="asc">Earliest to Latest</option>
+        </select>
+
+        <% if (bookings.length > 0) { %>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>User Name</th>
+                        <th>User Email</th>
+                        <th>Car Name</th>
+                        <th>Car Model</th>
+                        <th>Price Per Hour</th>
+                        <th>Start Date & Time</th>
+                        <th>End Date & Time</th>
+                        <th>Total Price</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingTable">
+                    <% bookings.forEach(booking => { %>
+                        <tr>
+                            <td><%= booking.userName %></td>
+                            <td><%= booking.userEmail %></td>
+                            <td><%= booking.carName %></td>
+                            <td><%= booking.carModel %></td>
+                            <td><%= booking.pricePerHour %></td>
+                            <td class="start-date" data-date="<%= booking.startDateTime %>">
+                                <%= new Date(booking.startDateTime).toLocaleString() %>
+                            </td>
+                            <td><%= new Date(booking.endDateTime).toLocaleString() %></td>
+                            <td><%= booking.totalPrice %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } else { %>
+            <p>No bookings available.</p>
+        <% } %>
+    </div>
+
+    <script>
+        document.getElementById("sortOrder").addEventListener("change", function() {
+            const order = this.value;
+            const tableBody = document.getElementById("bookingTable");
+            let rows = Array.from(tableBody.querySelectorAll("tr"));
+
+            rows.sort((a, b) => {
+                let dateA = new Date(a.querySelector(".start-date").getAttribute("data-date"));
+                let dateB = new Date(b.querySelector(".start-date").getAttribute("data-date"));
+                return order === "asc" ? dateA - dateB : dateB - dateA;
+            });
+
+            tableBody.innerHTML = "";
+            rows.forEach(row => tableBody.appendChild(row));
+        });
+    </script>
+</body>
+</html>
