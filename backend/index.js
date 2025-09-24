@@ -13,7 +13,7 @@ const UserModel = require('./Models/User');
 
 // Initialize Express App
 const app = express();
-const PORT = process.env.PORT || 8080;
+const PORT = process.env.PORT || 4050;
 
 // Database Connection
 require('./Models/db');
@@ -50,7 +50,7 @@ app.get('/getVehicles', async (req, res) => {
     const vehicles = await VehicleModel.find();
     const vehiclesWithImageUrl = vehicles.map(vehicle => ({
       ...vehicle.toObject(),
-      imageUrl: `http://localhost:5000/uploads/${vehicle.image}`,
+      imageUrl: `http://localhost:4000/uploads/${vehicle.image}`,
     }));
     console.log('Vehicles with Image URLs:', vehiclesWithImageUrl);
     res.json(vehiclesWithImageUrl);
@@ -71,7 +71,7 @@ app.get("/getVehicle/:id", async (req, res) => {
 
     const vehicleWithImageUrl = {
       ...vehicle.toObject(),
-      imageUrl: `http://localhost:5000/uploads/${vehicle.image}`,
+      imageUrl: `http://localhost:4000/uploads/${vehicle.image}`,
     };
 
     res.json(vehicleWithImageUrl);
@@ -121,7 +121,7 @@ app.post('/api/available-vehicles', async (req, res) => {
     });
 
     // Add full image URL
-    const baseUrl = "http://localhost:5000/uploads/"; // Adjust if deployed
+    const baseUrl = "http://localhost:4000/uploads/"; // Adjust if deployed
     const vehiclesWithFullImage = vehicles.map(vehicle => ({
       ...vehicle._doc, 
       imageUrl: baseUrl + vehicle.image 
@@ -167,5 +167,5 @@ app.use('/api/rentals', RentalRouter); // Updated route
 
 // Start Server
 app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:8080`);
+  console.log(`Server is running on http://localhost:4050`);
 });

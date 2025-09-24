@@ -17,7 +17,7 @@ mongoose.connect(DB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
     for (const vehicle of vehicles) {
       try {
         if (vehicle.image && typeof vehicle.image === "string" && !vehicle.image.startsWith("http")) {
-          vehicle.image = `http://localhost:5000/uploads/${vehicle.image}`;
+          vehicle.image = `http://localhost:4000/uploads/${vehicle.image}`;
           await vehicle.save();
           updatedCount++;
         }
