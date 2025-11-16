@@ -44,7 +44,7 @@ const Header = ({ children }) => {
               <div className="header__top__left">
                 <span>Need Help?</span>
                 <span className="header__top__help">
-                  <i class="ri-phone-fill"></i> +977 9845199833
+                  <i class="ri-phone-fill"></i> +977 9800000000
                 </span>
               </div>
             </Col>
@@ -88,7 +88,7 @@ const Header = ({ children }) => {
                 </span>
                 <div className="header__location-content">
                   <h4>Nepal</h4>
-                  <h6>Chitwan, Nepal</h6>
+                  <h6>Kathmandu, Nepal</h6>
                 </div>
               </div>
             </Col>
